@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  /* Lock the app to a light, high-contrast base so dashboards stay readable
+     regardless of the OS color scheme. Individual pages can still override
+     colors with Tailwind classes (e.g. dark hero sections). */
+  --background: #f9fafb;
+  --foreground: #020617;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Do not flip colors in dark mode; keep dashboards light for readability. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #f9fafb;
+    --foreground: #020617;
+  }
+}
+
+body {
+  background-color: #f9fafb;
+  color: #020617;
+  font-family: var(--font-geist-sans), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+table {
+  table-layout: fixed;
+}
